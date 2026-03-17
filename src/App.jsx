@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 import Header from "./components/pages/layout/header";
 import Footer from "./components/pages/layout/footer";
@@ -33,14 +33,18 @@ const PlaceholderPage = ({ title }) => {
   );
 };
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  const hideHeaderRoutes = ['/', '/coming-soon'];
+  const showHeader = !hideHeaderRoutes.includes(location.pathname);
+
   return (
-    <Router>
-      <Header/>
+    <>
+      {showHeader && <Header/>}
       
       <Routes>
   
-        <Route path="/" element={<Hero />} />
+        <Route path="/" element={<ComingSoon />} />
         
         <Route path="/services/im-therapy" element={<IMTherapy />} />
         <Route path="/services/iv-therapy" element={<IVTherapy />} />
@@ -69,7 +73,14 @@ function App() {
         <Route path="*" element={<ComingSoon />} />
         
       </Routes>
+    </>
+  );
+}
 
+function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   )
 }
